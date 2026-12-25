@@ -1,0 +1,47 @@
+{
+  "geode": "6.0.0",
+  "gd": {
+    "android": "2.2091",
+    "win": "2.2091"
+  },
+  "id": "debuging-by-expzzzzz.auto-layout",
+  "name": "Auto Layout",
+  "version": "1.0.0",
+  "developer": "debuging-by-expzzzzz",
+  "description": "Generates varied Geometry Dash layouts using patterns analyzed from rated levels.",
+  "settings": {
+    "length": {
+      "type": "int",
+      "name": "Length (seconds)",
+      "default": 30,
+      "min": 10,
+      "max": 180
+    },
+    "bpm": {
+      "type": "int",
+      "name": "Music BPM",
+      "default": 130,
+      "min": 60,
+      "max": 220
+    },
+    "difficulty": {
+      "type": "int",
+      "name": "Difficulty (1-10)",
+      "default": 6,
+      "min": 1,
+      "max": 10
+    },
+    "wave": {
+      "type": "bool",
+      "name": "Generate Wave sections",
+      "default": true
+    },
+    "height": {
+      "type": "int",
+      "name": "Wave gap (0 = automatic)",
+      "default": 0,
+      "min": 0,
+      "max": 6
+    }
+  }
+}
