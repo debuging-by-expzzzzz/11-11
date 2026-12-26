@@ -4,23 +4,22 @@ on:
   push:
   workflow_dispatch:
 
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build:
     name: Android64
     runs-on: ubuntu-latest
-
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
+      - uses: actions/checkout@v4
       - name: Build mod
         id: build
         uses: geode-sdk/build-geode-mod@main
         with:
           target: Android64
-
-      - name: Upload mod
-        uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v4
         with:
           name: auto-layout
           path: ${{ steps.build.outputs.build-output }}
