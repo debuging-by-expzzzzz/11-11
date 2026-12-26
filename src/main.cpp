@@ -62,9 +62,8 @@ static bool matches(GJGameLevel* level, int diff) {
 // разбираем скачанные рейтовые уровни нужной сложности (не больше 30)
 static Stats analyzeSaved(int diff) {
     Stats st;
-    CCDictElement* element = nullptr;
-    CCDICT_FOREACH(GameLevelManager::get()->m_onlineLevels, element) {
-        auto level = static_cast<GJGameLevel*>(element->getObject());
+    auto levels = GameLevelManager::get()->m_onlineLevels;
+    for (auto [key, level] : CCDictionaryExt<std::string, GJGameLevel*>(levels)) {
         if (st.levels >= 30) break;
         if (!level || level->m_levelString.empty() || !matches(level, diff)) continue;
         auto data = ZipUtils::decompressString(level->m_levelString, false, 0);
